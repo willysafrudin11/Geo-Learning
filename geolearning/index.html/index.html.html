@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoSpace — Media Pembelajaran Geografi Interaktif</title>
+  <!-- Menghubungkan file CSS dengan relative path -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigasi Utama -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#beranda" class="logo">Geo<span>Space</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#materi">Modul Materi</a>
+        <a href="#kuis">Kuis Keruangan</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Bagian Hero / Pembuka -->
+  <section id="beranda" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Media Pembelajaran Geografi</span>
+        <h1>Memahami Dinamika Geosfer &amp; Analisis Keruangan</h1>
+        <p>Pelajari keterkaitan fenomena alam dan aktivitas manusia melalui modul interaktif, studi kasus mitigasi bencana, dan latihan berpikir spasial.</p>
+        <div class="hero-buttons">
+          <a href="#materi" class="btn btn-primary">Eksplorasi Materi</a>
+          <a href="#kuis" class="btn btn-outline">Mulai Kuis</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- Jika file images/hero-geografi.jpg belum ada, otomatis menampilkan ilustrasi cadangan -->
+        <img 
+          src="images/hero-geografi.jpg" 
+          alt="Ilustrasi Peta dan Bentang Alam Geografi"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22 viewBox=%220 0 600 400%22><rect fill=%22%230f4c5c%22 width=%22600%22 height=%22400%22 rx=%2216%22/><circle cx=%22300%22 cy=%22200%22 r=%22120%22 fill=%22%232a9d8f%22 opacity=%220.8%22/><path d=%22M120 320 L240 160 L340 270 L420 190 L520 320 Z%22 fill=%22%23e9c46a%22/><text x=%22300%22 y=%22365%22 font-family=%22sans-serif%22 font-size=%2218%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>Letakkan images/hero-geografi.jpg di sini</text></svg>'"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Bagian Modul Materi dengan Filter Kategori -->
+  <section id="materi" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Modul Pembelajaran Geografi</h2>
+        <p>Pilih topik kajian di bawah ini untuk membaca ringkasan materi dan konsep utamanya.</p>
+      </div>
+
+      <!-- Tombol Filter Kategori -->
+      <div class="filter-group" id="filterGroup">
+        <button class="filter-btn active" data-filter="all">Semua Topik</button>
+        <button class="filter-btn" data-filter="dasar">Konsep &amp; Prinsip</button>
+        <button class="filter-btn" data-filter="bencana">Mitigasi Bencana</button>
+        <button class="filter-btn" data-filter="sig">Pemetaan &amp; SIG</button>
+      </div>
+
+      <!-- Daftar Kartu Materi -->
+      <div class="card-grid" id="materiGrid">
+        <!-- Kartu 1 -->
+        <article class="card" data-category="dasar">
+          <img 
+            src="images/materi-prinsip.jpg" 
+            alt="Empat Prinsip Geografi"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22><rect fill=%22%231d3557%22 width=%22400%22 height=%22220%22/><text x=%22200%22 y=%22115%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>4 Prinsip Geografi</text></svg>'"
+          >
+          <div class="card-body">
+            <span class="tag">Konsep &amp; Prinsip</span>
+            <h3>4 Prinsip Dasar Geografi</h3>
+            <p>Memahami pendekatan distribusi, interelasi, deskripsi, dan korologi dalam mengkaji fenomena geosfer.</p>
+            <button class="btn-detail" data-modal="modal1">Baca Materi &rarr;</button>
+          </div>
+        </article>
+
+        <!-- Kartu 2 -->
+        <article class="card" data-category="bencana">
+          <img 
+            src="images/materi-mitigasi.jpg" 
+            alt="Mitigasi Bencana Berbasis Tata Ruang"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22><rect fill=%22%23e76f51%22 width=%22400%22 height=%22220%22/><text x=%22200%22 y=%22115%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>Mitigasi Bencana</text></svg>'"
+          >
+          <div class="card-body">
+            <span class="tag">Mitigasi Bencana</span>
+            <h3>Mitigasi Bencana &amp; Tata Ruang</h3>
+            <p>Analisis kerentanan wilayah lereng, daerah aliran sungai, serta upaya pengurangan risiko bencana.</p>
+            <button class="btn-detail" data-modal="modal2">Baca Materi &rarr;</button>
+          </div>
+        </article>
+
+        <!-- Kartu 3 -->
+        <article class="card" data-category="sig">
+          <img 
+            src="images/materi-sig.jpg" 
+            alt="Sistem Informasi Geografis"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22><rect fill=%22%232a9d8f%22 width=%22400%22 height=%22220%22/><text x=%22200%22 y=%22115%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>Penginderaan Jauh &amp; SIG</text></svg>'"
+          >
+          <div class="card-body">
+            <span class="tag">Pemetaan &amp; SIG</span>
+            <h3>Penginderaan Jauh &amp; Overlay SIG</h3>
+            <p>Pemanfaatan citra satelit dan tumpang susun (overlay) peta tematik untuk perencanaan wilayah.</p>
+            <button class="btn-detail" data-modal="modal3">Baca Materi &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal / Pop-up Ringkasan Materi -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Bagian Kuis Interaktif -->
+  <section id="kuis" class="section bg-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Kuis Analisis Keruangan</h2>
+        <p>Uji pemahaman konsep geografi Anda melalui 3 soal studi kasus berikut.</p>
+      </div>
+
+      <div class="quiz-container" id="quizContainer">
+        <!-- Soal dirender otomatis oleh js/script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 GeoSpace — Web Pembelajaran Geografi. Di-hosting menggunakan GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <!-- Menghubungkan file JavaScript dengan relative path -->
+  <script src="js/script.js"></script>
+</body>
+</html>
